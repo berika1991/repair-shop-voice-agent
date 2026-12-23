@@ -1,0 +1,28 @@
+# Second fictional shop: same code, different configuration.
+name: Lakeview Garage
+timezone: America/Chicago
+address: 88 Sample Street, Milwaukee, Wisconsin
+phone: "+14145550110"
+transfer_number: "+14145550111"
+transfer_after_hours: true
+staff_emails: [service@example.com]
+retention_days: 30
+
+hours:
+  mon: ["07:30", "17:30"]
+  tue: ["07:30", "17:30"]
+  wed: ["07:30", "17:30"]
+  thu: ["07:30", "17:30"]
+  fri: ["07:30", "17:30"]
+closed_dates: ["2026-12-25", "2027-01-01"]
+
+services:
+  - European car service, including BMW, Audi and Volkswagen
+  - Brakes and suspension
+  - Transmission service
+not_offered:
+  - Tire sales
+
+faqs:
+  - q: Do you work on electric vehicles?
+    a: Only tires, brakes and suspension, not batteries or motors.

@@ -1,0 +1,40 @@
+# One file per shop. The file name is the shop's ID.
+# This is a fictional shop. 555-01xx numbers are reserved for fiction.
+name: Northside Auto Repair
+timezone: America/Chicago
+address: 1200 Example Avenue, Chicago, Illinois
+phone: "+13125550142"
+transfer_number: "+13125550143"
+transfer_after_hours: false
+staff_emails: [frontdesk@example.com]
+retention_days: 90
+
+hours:            # 24-hour times, shop's time zone. Leave a day out if closed.
+  mon: ["08:00", "18:00"]
+  tue: ["08:00", "18:00"]
+  wed: ["08:00", "18:00"]
+  thu: ["08:00", "18:00"]
+  fri: ["08:00", "17:00"]
+  sat: ["09:00", "13:00"]
+closed_dates: ["2026-12-25", "2027-01-01"]
+
+services:
+  - Oil changes and scheduled maintenance
+  - Brakes
+  - Tires, balancing and alignment
+  - Check-engine light diagnostics
+  - Air conditioning and heating
+  - Battery, starter and alternator
+not_offered:
+  - Body work and paint
+  - Windshield replacement
+
+faqs:
+  - q: Do you take walk-ins?
+    a: Yes for tire and battery checks. Other work is by appointment.
+  - q: Can I drop my car off after hours?
+    a: Yes. There is a key drop box to the left of the front door.
+  - q: Do you offer loaner cars?
+    a: No, but the front desk can help arrange a ride.
+  - q: How much is a diagnostic?
+    a: The diagnostic fee is 120 dollars, applied to the repair if you go ahead.
