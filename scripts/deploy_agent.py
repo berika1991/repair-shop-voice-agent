@@ -1,9 +1,9 @@
 """Create or update the Retell agent for each shop from its YAML file.
 
-  python -m scripts.deploy_agent --dry-run          print what would be sent
-  python -m scripts.deploy_agent                    deploy every shop as a draft
-  python -m scripts.deploy_agent northside-auto     deploy one shop
-  python -m scripts.deploy_agent northside-auto --publish
+  uv run python -m scripts.deploy_agent --dry-run          print what would be sent
+  uv run python -m scripts.deploy_agent                    deploy every shop as a draft
+  uv run python -m scripts.deploy_agent northside-auto     deploy one shop
+  uv run python -m scripts.deploy_agent northside-auto --publish
                                                     also publish, needed before attaching a phone number
 
 A published agent can't be edited, so the next deploy after --publish creates a new one.

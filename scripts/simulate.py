@@ -1,6 +1,6 @@
 """Run scripted calls through the real backend, without a Retell account.
 
-  python -m scripts.simulate
+  uv run python -m scripts.simulate
 
 It sends the same signed requests that Retell sends. It tests saving, checks and emails.
 It does not test the voice or the AI's own wording.

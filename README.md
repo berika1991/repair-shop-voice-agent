@@ -28,17 +28,16 @@ What the design guards against:
 
 ## Run it on your computer
 
-Needs Python 3.10 or newer.
+Needs [uv](https://docs.astral.sh/uv/) (`brew install uv`). It installs the right Python and all dependencies.
 
 ```bash
 cd ~/Workspace/repair-shop-voice-agent
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
 cp .env.example .env
 
-python -m pytest              # tests
-python -m scripts.simulate    # scripted calls, prints the staff emails
-uvicorn app.main:app          # demo page at http://localhost:8000
+uv run pytest                        # tests
+uv run python -m scripts.simulate    # scripted calls, prints the staff emails
+uv run uvicorn app.main:app          # demo page at http://localhost:8000
 ```
 
 Without a Retell key the page shows a sample email and the call button is off.
@@ -47,17 +46,17 @@ Without a Retell key the page shows a sample email and the call button is off.
 
 1. Create an account at retellai.com and copy the API key that has the webhook badge into `.env` as `RETELL_API_KEY`.
 2. Give this server a public HTTPS address. For a quick test: `brew install cloudflared`, then `cloudflared tunnel --url http://localhost:8000`. Put the address in `.env` as `PUBLIC_BASE_URL`.
-3. Run `python -m scripts.deploy_agent`, restart uvicorn, open the page and start a call.
+3. Run `uv run python -m scripts.deploy_agent`, restart uvicorn, open the page and start a call.
 
 A quick tunnel's address changes each time it starts, so run step 3 again after restarting it. For a link you can send to a client, host the app (there is a `Dockerfile`) with a persistent disk at `/srv/data`.
 
-**For a phone number:** run `python -m scripts.deploy_agent northside-auto --publish`, then buy or import a number in the Retell dashboard and attach the published agent. Replace the fictional `transfer_number` first.
+**For a phone number:** run `uv run python -m scripts.deploy_agent northside-auto --publish`, then buy or import a number in the Retell dashboard and attach the published agent. Replace the fictional `transfer_number` first.
 
 Browser calls are capped at `DEMO_DAILY_CALL_LIMIT` a day across all visitors, and each call at 8 minutes.
 
 ## Add a shop
 
-Copy a file in `shops/`, edit it, restart the server, and run `python -m scripts.deploy_agent <file-name>`. No code changes. A typo in a field name stops the server with an error rather than being ignored.
+Copy a file in `shops/`, edit it, restart the server, and run `uv run python -m scripts.deploy_agent <file-name>`. No code changes. A typo in a field name stops the server with an error rather than being ignored.
 
 ## Before real customers use it
 
